@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Worker Dashboard - Team Tracker</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+    <div class="dashboard">
+        <%- include('partials/header') %>
+
+        <h2>Welcome, <%= user.username %>!</h2>
+
+        
+        <div class="card">
+            <h3>📅 Mark Today's Attendance</h3>
+            <form action="/user/attendance" method="POST">
+                <button type="submit">Mark Attendance</button>
+            </form>
+        </div>
+
+        <!-- 🎯 Submit Goals & Performance -->
+        <div class="card">
+            <h3>🎯 Daily Goals & Performance</h3>
+            <form action="/user/performance" method="POST">
+                <input type="text" name="goals" placeholder="Your Goals" required>
+                <textarea name="performance" placeholder="Today's Performance" required></textarea>
+                <button type="submit">Submit</button>
+            </form>
+        </div>
+
+        
+        <div class="card">
+            <h3>🗒️ Tasks</h3>
+            <a href="/user/tasks">View My Tasks</a>
+        </div>
+
+        <div style="margin-top: 20px;">
+            <a href="/logout">🚪 Logout</a>
+        </div>
+    </div>
+</body>
+</html>

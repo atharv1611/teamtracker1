@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Dashboard - Team Tracker</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+    <div class="dashboard">
+        <!-- 🌗 Theme Toggle -->
+        <%- include('partials/header') %>
+
+        <!-- 👋 Welcome Message -->
+        <h2>Welcome Admin, <%= admin.username %>!</h2>
+        <p>Role: <strong><%= admin.role %></strong></p>
+
+        <!-- 📅 Attendance Management -->
+        <div class="card">
+            <h3>📅 Attendance Overview</h3>
+            <a href="/admin/reports">View Full Attendance & Performance Reports</a>
+        </div>
+
+        <!-- 📝 Assign Tasks -->
+        <div class="card">
+            <h3>📝 Assign Task</h3>
+            <form action="/admin/assign-task" method="POST">
+                <select name="userId" required>
+                    <% users.forEach(u => { %>
+                        <option value="<%= u._id %>"><%= u.username %> (<%= u.email %>)</option>
+                    <% }) %>
+                </select>
+                <input type="text" name="title" placeholder="Task Title" required>
+                <textarea name="description" placeholder="Task Description" required></textarea>
+                <input type="date" name="deadline" required>
+                <button type="submit">Assign Task</button>
+            </form>
+        </div>
+
+        <!-- 📋 All Tasks -->
+        <div class="card">
+            <h3>📋 All Tasks</h3>
+            <% if (tasks.length === 0) { %>
+                <p>No tasks assigned yet.</p>
+            <% } else { %>
+                <ul>
+                    <% tasks.forEach(task => { %>
+                        <li style="margin-bottom: 10px;">
+                            <strong><%= task.title %></strong> — <%= task.description %><br>
+                            👤 Assigned to: <%= task.userId.username %> (<%= task.userId.email %>)<br>
+                            🕒 Assigned at: <%= new Date(task.assignedDate).toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' }) %><br>
+                            📅 Deadline: <%= task.deadline ? new Date(task.deadline).toDateString() : 'N/A' %><br>
+                            📌 Status: <%= task.status %><br>
+                            <% if (task.completedAt) { %>
+                                ✅ Completed at: <%= new Date(task.completedAt).toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' }) %>
+                            <% } %>
+                        </li>
+                    <% }) %>
+                </ul>
+            <% } %>
+        </div>
+
+        <!-- 🔗 Logout -->
+        <div style="margin-top: 20px; text-align: right;">
+            <a href="/logout" class="logout-link">🚪 Logout</a>
+        </div>
+    </div>
+</body>
+</html>

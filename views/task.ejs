@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Your Tasks - Team Tracker</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+    <div class="dashboard">
+        <%- include('partials/header') %>
+
+        <h2>Your Assigned Tasks</h2>
+
+        <% if (tasks.length === 0) { %>
+            <p>No tasks assigned yet.</p>
+        <% } else { %>
+            <ul>
+                <% tasks.forEach(task => { %>
+                    <li class="card">
+                        <strong><%= task.title %></strong><br>
+                        <%= task.description %><br>
+                        🕒 Assigned at: <%= new Date(task.assignedDate).toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' }) %><br>
+                        📅 Deadline: <%= task.deadline ? new Date(task.deadline).toDateString() : 'N/A' %><br>
+                        📌 Status: <%= task.status || 'Pending' %><br>
+
+                        <% if (task.completedAt) { %>
+                            ✅ Completed at: <%= new Date(task.completedAt).toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' }) %><br>
+                        <% } %>
+
+                        <% if (task.status !== 'Completed') { %>
+                            <form action="/user/complete-task/<%= task._id %>" method="POST" style="margin-top: 8px;">
+                                <button type="submit">Mark as Completed ✅</button>
+                            </form>
+                        <% } %>
+                    </li>
+                <% }) %>
+            </ul>
+        <% } %>
+
+        <a href="/user/dashboard">🔙 Back to Dashboard</a>
+    </div>
+</body>
+</html>

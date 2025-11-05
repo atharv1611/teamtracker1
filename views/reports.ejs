@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Reports - Team Tracker</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+    <div class="dashboard">
+        
+        <%- include('partials/header') %>
+
+        <h2>📊 Team Reports</h2>
+
+        
+        <h3>📅 Attendance Records</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Username</th>
+                    <th>Status</th>
+                    <th>Date</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% attendance.forEach(record => { %>
+                    <tr>
+                        <td><%= record.userId.username %></td>
+                        <td><%= record.status %></td>
+                        <td><%= new Date(record.date).toDateString() %></td>
+                    </tr>
+                <% }) %>
+            </tbody>
+        </table>
+
+      
+        <h3>📈 Performance Records</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Username</th>
+                    <th>Goals</th>
+                    <th>Performance</th>
+                    <th>Date</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% performance.forEach(p => { %>
+                    <tr>
+                        <td><%= p.userId.username %></td>
+                        <td><%= p.goals %></td>
+                        <td><%= p.performance %></td>
+                        <td><%= new Date(p.date).toDateString() %></td>
+                    </tr>
+                <% }) %>
+            </tbody>
+        </table>
+
+        <br>
+        <a href="/admin/dashboard">← Back to Admin Dashboard</a>
+    </div>
+</body>
+</html>
